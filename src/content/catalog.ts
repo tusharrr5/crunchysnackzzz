@@ -183,7 +183,7 @@ export const PRODUCTS: CatalogProduct[] = [
     tagline: "Pani puri's tang in every crunch",
     description:
       "Love the tangy, spicy rush of pani puri? Our Pani Puri Flavour Chivda captures that famous street-food zing in a crunchy, ready-to-eat mix. Each handful bursts with a bright, tangy and spicy seasoning that brings back memories of your favourite golgappa stall, without any of the mess. It is a fun twist for snack platters, road trips, college breaks and late-night cravings, and a great conversation starter when friends drop by. For something different from regular namkeen, try this homemade Crunchy Snackzzz favourite. Pick your pack size and order on WhatsApp for pickup or delivery.",
-    imageAlt: "Crunchy chivda mixture with poha, sev and fried pieces",
+    imageAlt: "Bowl of crunchy pani puri flavour chivda",
     motif: "puri-mix",
     tags: ["tangy", "street-food flavour", "mixture"],
     variants: perKg(370),
@@ -234,7 +234,7 @@ export const PRODUCTS: CatalogProduct[] = [
     tagline: "The classic crunch for your chai",
     description:
       "Our classic Mathri is the timeless North Indian tea-time snack — crisp, round and gently savoury. Its firm, satisfying bite and subtle seasoning make it the perfect companion for a steaming cup of masala chai, and it goes wonderfully with mango pickle for a nostalgic, old-school treat. Mathri is a staple at weddings, festivals and family visits, and it is just as good on an ordinary afternoon. Stock up for the week or share a pack with neighbours. For classic homemade mathri, order from Crunchy Snackzzz in your preferred pack size on WhatsApp for pickup or delivery.",
-    imageAlt: "Round flaky masala mathri on a steel plate",
+    imageAlt: "Round flaky mathri with ajwain on a white plate",
     motif: "disc",
     tags: ["classic", "tea-time", "savoury"],
     variants: perKg(450),

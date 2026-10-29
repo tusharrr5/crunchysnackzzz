@@ -22,11 +22,11 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
   },
   {
     "slug": "pani-puri-flavour-chivda",
-    "title": "Chiura Dalmoth",
-    "author": "Gaurav Dhwaj Khadka",
+    "title": "Bowl of Chivda",
+    "author": "PilotChicago",
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Chiura_Dalmoth.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Bowl_of_Chivda.jpg"
   },
   {
     "slug": "chaat-katori",
@@ -35,14 +35,6 @@ export const PHOTO_CREDITS: PhotoCredit[] = [
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "source": "https://commons.wikimedia.org/wiki/File:Katori_IMG_20150607_175426_HDR.jpg"
-  },
-  {
-    "slug": "mathri",
-    "title": "Masala Mathri",
-    "author": "Mdsmds0",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Masala_Mathri.JPG"
   },
   {
     "slug": "dry-fruit-laddu",
