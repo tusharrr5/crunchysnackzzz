@@ -1,0 +1,304 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Brand design tokens (from the Crunchy Snackzzz logo)
+   --------------------------------------------------------------------------- */
+@theme {
+  --color-peach: #fbe3cf;
+  --color-peach-deep: #f6cfae;
+  --color-cream: #fbf6f0;
+  --color-teal: #5bbfc0;
+  --color-teal-soft: #c9ecec;
+  --color-teal-ink: #17605f;
+  --color-mustard: #f5c04a;
+  --color-mustard-soft: #fde9b8;
+  --color-pink: #e05fa8;
+  --color-pink-soft: #f9d4e8;
+  --color-pink-ink: #a8236e;
+  --color-ink: #2a1712;
+  --color-muted: #5b463c;
+  --color-line: #e8cdb5;
+  --color-whatsapp: #25d366;
+  --color-veg: #0a6e35;
+  --color-danger: #b42318;
+
+  /* Festive accents — only used when Festive mode is on */
+  --color-maroon: #3b0a1e;
+  --color-gold: #f5b841;
+
+  /* Soft, warm shadows (reference style) */
+  --shadow-sticker: 0 14px 34px -16px rgb(42 23 18 / 0.32), 0 2px 6px -2px rgb(42 23 18 / 0.08);
+  --shadow-sticker-sm: 0 6px 16px -8px rgb(42 23 18 / 0.28);
+  --shadow-sticker-lg: 0 22px 44px -18px rgb(42 23 18 / 0.4), 0 3px 8px -3px rgb(42 23 18 / 0.1);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-wiggle: wiggle 2.4s ease-in-out infinite;
+  --animate-pop-in: pop-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(var(--r, 0deg));
+    }
+    50% {
+      transform: translateY(-10px) rotate(calc(var(--r, 0deg) + 6deg));
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.96);
+    }
+  }
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-6deg);
+    }
+    50% {
+      transform: rotate(6deg);
+    }
+  }
+}
+
+/* Semantic tokens that switch in Festive mode */
+@theme inline {
+  --font-display: var(--font-passion), "Passion One", ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-hero: var(--hero-bg);
+  --color-hero-fg: var(--hero-fg);
+  --color-hero-accent: var(--hero-accent);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-banner: var(--banner-bg);
+  --color-banner-fg: var(--banner-fg);
+  --color-footer: var(--footer-bg);
+  --color-footer-fg: var(--footer-fg);
+  --color-footer-accent: var(--footer-accent);
+}
+
+:root {
+  --hero-bg: #ffffff;
+  --hero-fg: #2a1712;
+  --hero-accent: #a8236e;
+  --accent: #e05fa8;
+  --accent-fg: #2a1712;
+  --banner-bg: #f5c04a;
+  --banner-fg: #2a1712;
+  --footer-bg: #2a1712;
+  --footer-fg: #fff7f0;
+  --footer-accent: #f5c04a;
+  color-scheme: light;
+}
+
+:root[data-festive="true"] {
+  --hero-bg: #3b0a1e;
+  --hero-fg: #fff7f0;
+  --hero-accent: #f5b841;
+  --accent: #f5b841;
+  --accent-fg: #2a1712;
+  --banner-bg: #3b0a1e;
+  --banner-fg: #f5b841;
+  --footer-bg: #3b0a1e;
+  --footer-fg: #fff7f0;
+  --footer-accent: #f5b841;
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 6.5rem;
+    /* Native scrolling (runs off the main thread, so it never stutters); only
+       in-page links such as "Explore menu" glide. Route changes still jump
+       instantly thanks to data-scroll-behavior on <html>. */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Clearly visible keyboard focus on light and dark backgrounds */
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--color-mustard);
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-mustard);
+    color: var(--color-ink);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reusable utilities
+   --------------------------------------------------------------------------- */
+/* Card surface: soft shadow + hairline edge */
+@utility sticker {
+  border: 1px solid rgb(42 23 18 / 0.07);
+  box-shadow: var(--shadow-sticker);
+}
+
+@utility sticker-sm {
+  border: 1px solid rgb(42 23 18 / 0.08);
+  box-shadow: var(--shadow-sticker-sm);
+}
+
+/* Outlined pill (buttons, stickers) like the reference */
+@utility outline-ink {
+  border: 2px solid var(--color-ink);
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility press {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms ease;
+  @media (hover: hover) {
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sticker-lg);
+    }
+  }
+  &:active {
+    transform: translateY(1px) scale(0.98);
+  }
+}
+
+/* Decorative dotted background */
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in oklab, var(--color-ink) 12%, transparent) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* ---------------------------------------------------------------------------
+   Scroll reveal — progressive enhancement.
+   Content is fully visible without JavaScript. The observer only hides
+   elements that are below the fold at the moment it runs, then reveals them.
+   --------------------------------------------------------------------------- */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(14px);
+}
+[data-reveal] {
+  transition:
+    opacity 450ms ease-out,
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+
+/* <details> accordion polish */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .faq-chevron {
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: no animation, no smooth scrolling, nothing hidden
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal-pending {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Best-sellers showcase in the hero: slow zoom on the photo being shown, and a
+   progress bar whose end moves the showcase on to the next snack. */
+@keyframes bs-zoom {
+  from {
+    transform: scale(1.09);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes bs-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.bs-zoom {
+  animation: bs-zoom 3.6s ease-out both;
+}
+.bs-progress {
+  transform-origin: left;
+  animation: bs-progress var(--bs-duration, 3s) linear both;
+}
+.bs-paused .bs-progress,
+.bs-paused .bs-zoom {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bs-zoom,
+  .bs-progress {
+    animation: none;
+  }
+}
