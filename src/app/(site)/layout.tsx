@@ -1,3 +1,5 @@
+import { Analytics } from "@vercel/analytics/next";
+import { Suspense } from "react";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { FloatingWhatsApp } from "@/components/site/floating-whatsapp";
 import { SiteEnhancements } from "@/components/site/site-enhancements";
@@ -34,6 +36,10 @@ export default async function SiteLayout({ children }: LayoutProps<"/">) {
       <CartDrawer whatsappNumber={settings.whatsappNumber} orderLeadDays={settings.orderLeadDays} />
       <JsonLd data={siteGraph(settings)} />
       <SiteEnhancements />
+      {/* Vercel Web Analytics: cookie-free visitor counts for public pages only (not /admin). */}
+      <Suspense>
+        <Analytics />
+      </Suspense>
     </>
   );
 }
