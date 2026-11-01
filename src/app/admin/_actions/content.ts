@@ -6,7 +6,7 @@ import { defaultCategoryDescription, defaultCategoryTitle } from "@/lib/seo-defa
 import { slugify } from "@/lib/slug";
 import {
   categoryFormSchema,
-  extractVerificationToken,
+  extractVerificationTokens,
   faqFormSchema,
   fieldErrors,
   idListSchema,
@@ -150,12 +150,12 @@ export async function saveSettings(input: SettingsFormValues): Promise<ActionRes
     if (!parsed.success) return { ok: false, error: "Please fix the highlighted fields.", fieldErrors: fieldErrors(parsed.error) };
     const v = parsed.data;
 
-    const verification = v.googleSiteVerification ? extractVerificationToken(v.googleSiteVerification) : null;
+    const verification = v.googleSiteVerification ? extractVerificationTokens(v.googleSiteVerification) : null;
     if (v.googleSiteVerification && !verification) {
       return {
         ok: false,
         error: "Please fix the highlighted fields.",
-        fieldErrors: { googleSiteVerification: "Paste the code (or the whole meta tag) from Search Console" },
+        fieldErrors: { googleSiteVerification: "Paste up to 3 codes (or whole meta tags) from Search Console" },
       };
     }
 

@@ -48,7 +48,7 @@ export async function generateMetadata(): Promise<Metadata> {
           follow: true,
           googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
         },
-    ...(settings.googleSiteVerification ? { verification: { google: settings.googleSiteVerification } } : {}),
+    ...(settings.googleSiteVerification ? { verification: { google: settings.googleSiteVerification.split(" ") } } : {}),
     openGraph: { siteName: BRAND_NAME, locale: "en_IN", type: "website", title, description, url: "/" },
     twitter: { card: "summary_large_image", title, description },
   };

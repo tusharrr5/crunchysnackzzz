@@ -138,7 +138,7 @@ export const settingsFormSchema = z.strictObject({
     .trim()
     .regex(/^\d{1,2}$/, "Whole days, 0–30")
     .refine((v) => Number(v) <= 30, { message: "Whole days, 0–30" }),
-  googleSiteVerification: z.string().trim().max(300),
+  googleSiteVerification: z.string().trim().max(600),
   defaultMetaTitle: text(70, "Default meta title"),
   defaultMetaDescription: text(170, "Default meta description"),
 });
@@ -174,10 +174,20 @@ export function fieldErrors(error: z.ZodError): Record<string, string> {
 }
 
 /** Accepts a bare token or a pasted <meta name="google-site-verification" content="…"> tag. */
-export function extractVerificationToken(value: string): string | null {
+/**
+ * Search Console codes from what the owner pasted: whole meta tags or bare codes,
+ * separated by spaces, commas or new lines. Up to three (old + new domain during a
+ * move). Returns them space-separated, or null if any piece is not a valid code.
+ */
+export function extractVerificationTokens(value: string): string | null {
   const v = value.trim();
   if (!v) return null;
-  const match = v.match(/content=["']([^"']+)["']/i);
-  const token = (match ? match[1] : v).trim();
-  return /^[A-Za-z0-9_-]{10,100}$/.test(token) ? token : null;
+  // Swap each pasted meta tag for its code, so tags and bare codes can be mixed.
+  const flat = v
+    .replace(/<meta\b[^>]*?content=["']([^"']+)["'][^>]*>/gi, " $1 ")
+    .replace(/content=["']([^"']+)["']/gi, " $1 ");
+  const tokens = flat.split(/[\s,]+/).filter(Boolean);
+  const unique = [...new Set(tokens)];
+  if (!unique.length || unique.length > 3) return null;
+  return unique.every((t) => /^[A-Za-z0-9_-]{10,100}$/.test(t)) ? unique.join(" ") : null;
 }

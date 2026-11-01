@@ -176,7 +176,7 @@ export function SettingsForm({ defaults, siteUrl }: { defaults: SettingsFormValu
             <Field
               label="Google Search Console verification"
               error={errors.googleSiteVerification?.message}
-              hint="Paste the HTML tag or just the code from Search Console → Settings → Ownership verification."
+              hint="Paste the HTML tag or just the code from Search Console. Moving domain? Keep the old code and add the new one after a space (up to 3)."
             >
               {(a) => <TextInput {...a} {...register("googleSiteVerification")} placeholder='<meta name="google-site-verification" content="…">' />}
             </Field>
