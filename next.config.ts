@@ -52,19 +52,33 @@ const securityHeaders = [
   ...(isHttpsSite ? [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }] : []),
 ];
 
-/** www ↔ non-www: permanently redirect the other host to the canonical one. */
+/**
+ * Permanent redirects to the canonical host:
+ *  - www ↔ non-www;
+ *  - on production with a custom domain, the old *.vercel.app address, so existing
+ *    links and search results move to the domain. /api/ is left alone so the Vercel
+ *    cron keeps working whichever host it calls. Preview deployments are untouched.
+ */
 function hostRedirects() {
   if (!isHttpsSite) return [];
   const host = canonical.hostname;
   const alternate = host.startsWith("www.") ? host.slice(4) : `www.${host}`;
-  return [
+  const fromHosts = [alternate];
+  if (process.env.VERCEL_ENV === "production" && !host.endsWith(".vercel.app")) fromHosts.push(".+\\.vercel\\.app");
+  return fromHosts.flatMap((value) => [
     {
-      source: "/:path*",
-      has: [{ type: "host" as const, value: alternate }],
-      destination: `${canonical.origin}/:path*`,
+      source: "/",
+      has: [{ type: "host" as const, value }],
+      destination: `${canonical.origin}/`,
       statusCode: 301 as const,
     },
-  ];
+    {
+      source: "/:path((?!api/).+)",
+      has: [{ type: "host" as const, value }],
+      destination: `${canonical.origin}/:path`,
+      statusCode: 301 as const,
+    },
+  ]);
 }
 
 const nextConfig: NextConfig = {
