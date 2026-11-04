@@ -7,9 +7,9 @@ import { getCatalog, getSiteSettings, toCardData } from "@/lib/data/public";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Buy Namkeen Online in Katni | Crunchy Snackzzz",
+  title: "All Homemade Snacks in Katni | Menu & Prices | Crunchy Snackzzz",
   description:
-    "Browse every namkeen, mathri and Indian sweet from Crunchy Snackzzz in Katni. Search, compare pack sizes and order online on WhatsApp in seconds.",
+    "Every homemade snack from Crunchy Snackzzz in Katni: namkeen, mathri and Indian sweets with 500g and 1kg prices. Add to cart and order on WhatsApp.",
   path: "/products",
 });
 
@@ -29,13 +29,13 @@ export default async function ProductsPage() {
           />
           <div className="mt-4 flex items-center gap-3">
             <h1 id="products-title" className="text-[2.6rem] leading-[0.95] uppercase sm:text-6xl lg:text-7xl">
-              Homemade Namkeen, Mathri &amp; Sweets
+              All Homemade Snacks
             </h1>
             <SnackSlot kind="chakli" className="hidden size-20 sm:inline-block" />
           </div>
           <p className="mt-5 max-w-3xl text-lg sm:text-xl">
-            Buy namkeen online with Crunchy Snackzzz. Explore our full menu of homemade snacks, flaky mathri and festive
-            Indian sweets — made fresh to order with no palm oil — then tap to order on WhatsApp for pickup or delivery.
+            Every homemade snack from Crunchy Snackzzz in one place: crunchy namkeen, flaky mathri and festive Indian
+            sweets, made fresh to order with no palm oil. Add what you like to the cart and send your order on WhatsApp.
           </p>
           <nav aria-label="Categories" className="mt-6 flex flex-wrap gap-2">
             {categories.map((c) => (

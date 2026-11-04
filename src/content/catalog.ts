@@ -77,9 +77,9 @@ export const BRAND = {
   latitude: 23.845907,
   longitude: 80.397993,
   orderLeadDays: 2,
-  defaultMetaTitle: "Crunchy Snackzzz | Homemade Namkeen, Mathri & Sweets, Katni",
+  defaultMetaTitle: "Homemade Snacks in Katni | Namkeen & Sweets | Crunchy Snackzzz",
   defaultMetaDescription:
-    "Homemade namkeen, mathri and Indian sweets with no palm oil, made fresh to order by Crunchy Snackzzz in Katni. Order on WhatsApp 2 days ahead.",
+    "Homemade snacks in Katni by Crunchy Snackzzz: nachos, chakli, chiwda, mathri, laddu and dry fruit cake with no palm oil, made fresh to order. Order on WhatsApp.",
 } as const;
 
 export const CATEGORIES: CatalogCategory[] = [

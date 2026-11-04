@@ -47,7 +47,7 @@ export function Hero({ whatsappNumber, festive, orderLeadDays, bestSellers }: Pr
                 Crunchy Snackzzz
               </span>
               <span className="mt-5 block text-[1.65rem] leading-[1.02] text-hero-accent sm:text-[2.4rem] lg:mt-7 lg:max-w-[52%] lg:text-[2.9rem]">
-                Homemade namkeen, mathri &amp; sweets, made fresh to order
+                Homemade snacks, namkeen &amp; sweets, made fresh to order
               </span>
             </h1>
           </div>
