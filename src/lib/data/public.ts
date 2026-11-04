@@ -55,6 +55,7 @@ export async function getSiteSettings(): Promise<SiteSettings> {
   return {
     whatsappNumber: data.whatsapp_number,
     instagramUrl: data.instagram_url,
+    profileLinks: data.profile_links ?? [],
     phone: data.phone,
     address: data.address,
     city: data.city,

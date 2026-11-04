@@ -31,7 +31,7 @@ function postalAddress(s: SiteSettings): JsonLdObject {
 }
 
 function sameAs(s: SiteSettings): string[] {
-  return s.instagramUrl ? [s.instagramUrl] : [];
+  return [...new Set([s.instagramUrl, ...s.profileLinks].filter((u): u is string => !!u))];
 }
 
 function telephone(s: SiteSettings): string {

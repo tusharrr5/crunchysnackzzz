@@ -72,6 +72,7 @@ export type SiteSettingsRow = {
   id: number;
   whatsapp_number: string;
   instagram_url: string | null;
+  profile_links: string[];
   phone: string;
   address: string;
   city: string;

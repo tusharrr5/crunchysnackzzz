@@ -9,6 +9,8 @@ export interface OpeningHoursRow {
 export interface SiteSettings {
   whatsappNumber: string;
   instagramUrl: string | null;
+  /** Other official profiles (Google Business Profile, Justdial …), used as sameAs. */
+  profileLinks: string[];
   phone: string;
   address: string;
   city: string;

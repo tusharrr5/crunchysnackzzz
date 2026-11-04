@@ -318,9 +318,14 @@ export const PRODUCTS: CatalogProduct[] = [
 
 export const FAQS: CatalogFaq[] = [
   {
+    question: "Where can I buy homemade snacks in Katni?",
+    answer:
+      "From Crunchy Snackzzz, a homemade snack kitchen at Sant Nagar, Sidh Baba Colony, Katni, Madhya Pradesh. We make nachos, chakli, chiwda, saloni, mathri, ghujiya, dry fruit laddu, dry fruit cake and more, with no palm oil and fresh for every order. See the full menu with 500g and 1kg prices on crunchysnackzzz.in and send your order on WhatsApp at +91 93038 45207, at least 2 days before you need it.",
+  },
+  {
     question: "How do I place an order?",
     answer:
-      "Browse our homemade namkeen, mathri and sweets on this website, then tap “Order on WhatsApp” on any product. A message with the product, pack size and quantity is filled in for you — add the date you need it, send it, and we will reply with the price and pickup or delivery details.",
+      "Browse our homemade snacks on this website and tap “Add to cart” on everything you like, choosing 500g or 1kg. Open the cart, pick the date you need it and tap “Send order on WhatsApp” — your whole list is filled in for you. We reply on WhatsApp to confirm the price, payment and pickup or delivery.",
   },
   {
     question: "How early should I order?",
@@ -344,7 +349,7 @@ export const FAQS: CatalogFaq[] = [
   {
     question: "How long do your snacks and sweets stay fresh?",
     answer:
-      "Shelf life is different for every product and is shown on each product page. For the best taste, store snacks in an airtight container in a cool, dry place, away from direct sunlight. If you are unsure about a product, just ask us on WhatsApp.",
+      "Shelf life is different for every product, so ask us on WhatsApp for the best-before date of your pack. For the best taste, store snacks in an airtight container in a cool, dry place, away from direct sunlight.",
   },
   {
     question: "Do you take bulk or festive orders?",
@@ -354,7 +359,7 @@ export const FAQS: CatalogFaq[] = [
   {
     question: "Are your products vegetarian?",
     answer:
-      "Every product page shows a vegetarian mark. If you have an allergy or a specific dietary requirement, please check the ingredients on the product page or ask us on WhatsApp before ordering.",
+      "Every product page shows whether it is vegetarian. Our Dry Fruit Laddu and Dry Fruit Cake contain nuts. If you have an allergy or a specific dietary need, please ask us on WhatsApp before ordering.",
   },
   {
     question: "How do I pay for my order?",

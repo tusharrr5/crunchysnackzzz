@@ -28,6 +28,7 @@ async function Settings() {
       defaults={{
         whatsappNumber: `+${s.whatsapp_number}`,
         instagramUrl: s.instagram_url ?? "",
+        profileLinks: (s.profile_links ?? []).join("\n"),
         phone: s.phone,
         address: s.address,
         city: s.city,

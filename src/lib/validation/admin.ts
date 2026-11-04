@@ -102,6 +102,13 @@ export const settingsFormSchema = z.strictObject({
     .refine((v) => v === "" || /^https:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._/-]+$/.test(v), {
       message: "Use a full link like https://www.instagram.com/yourhandle",
     }),
+  profileLinks: z
+    .string()
+    .trim()
+    .max(2000)
+    .refine((v) => parseProfileLinks(v) !== null, {
+      message: "One full https:// link per line (up to 8), e.g. your Google Business Profile and Justdial pages",
+    }),
   phone: required(5, 30, "Phone"),
   address: required(3, 200, "Address"),
   city: required(2, 80, "City"),
@@ -190,4 +197,19 @@ export function extractVerificationTokens(value: string): string | null {
   const unique = [...new Set(tokens)];
   if (!unique.length || unique.length > 3) return null;
   return unique.every((t) => /^[A-Za-z0-9_-]{10,100}$/.test(t)) ? unique.join(" ") : null;
+}
+
+/** "Profile links" box: one https:// URL per line (or space/comma separated), max 8. Null if any is invalid. */
+export function parseProfileLinks(value: string): string[] | null {
+  const links = [...new Set(value.split(/[\s,]+/).map((l) => l.trim()).filter(Boolean))];
+  if (links.length > 8) return null;
+  const ok = links.every((l) => {
+    if (l.length > 300) return false;
+    try {
+      return new URL(l).protocol === "https:";
+    } catch {
+      return false;
+    }
+  });
+  return ok ? links : null;
 }

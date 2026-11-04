@@ -7,6 +7,7 @@ import { slugify } from "@/lib/slug";
 import {
   categoryFormSchema,
   extractVerificationTokens,
+  parseProfileLinks,
   faqFormSchema,
   fieldErrors,
   idListSchema,
@@ -164,6 +165,7 @@ export async function saveSettings(input: SettingsFormValues): Promise<ActionRes
       .update({
         whatsapp_number: v.whatsappNumber.replace(/\D/g, ""),
         instagram_url: v.instagramUrl || null,
+        profile_links: parseProfileLinks(v.profileLinks) ?? [],
         phone: sanitizeLine(v.phone),
         address: sanitizeLine(v.address),
         city: sanitizeLine(v.city),

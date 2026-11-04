@@ -12,6 +12,7 @@ const DEMO_DATE = "2026-10-29T00:00:00.000Z";
 export const fallbackSettings: SiteSettings = {
   whatsappNumber: BRAND.whatsappNumber,
   instagramUrl: null,
+  profileLinks: [],
   phone: BRAND.phone,
   address: BRAND.address,
   city: BRAND.city,

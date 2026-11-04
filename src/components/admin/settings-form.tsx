@@ -51,6 +51,14 @@ export function SettingsForm({ defaults, siteUrl }: { defaults: SettingsFormValu
           <Field label="Instagram URL" error={errors.instagramUrl?.message} className="sm:col-span-2">
             {(a) => <TextInput {...a} {...register("instagramUrl")} inputMode="url" placeholder="https://www.instagram.com/yourhandle" />}
           </Field>
+          <Field
+            label="Other profile links"
+            error={errors.profileLinks?.message}
+            hint="One per line: your Google Business Profile share link, Justdial page, Facebook page… Helps Google connect them to this website."
+            className="sm:col-span-2"
+          >
+            {(a) => <TextArea {...a} {...register("profileLinks")} rows={3} placeholder={"https://maps.app.goo.gl/…\nhttps://www.justdial.com/Katni/…"} />}
+          </Field>
           <Field label="Street / area *" error={errors.address?.message} className="sm:col-span-2">
             {(a) => <TextInput {...a} {...register("address")} />}
           </Field>

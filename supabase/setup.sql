@@ -679,3 +679,15 @@ alter table public.site_settings
     google_site_verification is null
     or google_site_verification ~ '^[A-Za-z0-9_-]{10,100}( [A-Za-z0-9_-]{10,100}){0,2}$'
   );
+
+-- >>> 20261105000006_profile_links.sql
+
+-- =============================================================================
+-- Crunchy Snackzzz — other official profiles (Google Business Profile, Justdial,
+-- Facebook …). Listed as `sameAs` in the site's structured data so Google can tell
+-- the website, map listing and directory pages are the same business.
+-- =============================================================================
+
+alter table public.site_settings
+  add column if not exists profile_links text[] not null default '{}'
+  check (cardinality(profile_links) <= 8);
