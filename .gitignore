@@ -44,3 +44,6 @@ next-env.d.ts
 # supabase cli local state
 supabase/.temp/
 supabase/.branches/
+
+# database + photo backups (npm run backup) — keep the zips in Google Drive, not in git
+/backups/

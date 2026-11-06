@@ -208,6 +208,28 @@ npm run lint
 Preview deployments are automatically `noindex` and their `robots.txt` blocks all crawling, so only production is
 indexed.
 
+### Backups (once a month)
+
+The Supabase Free plan has **no automatic backups**, so make your own:
+
+```bash
+npm run backup
+```
+
+It saves every product, price, photo record, category, FAQ, setting and redirect as JSON, downloads all photos, and
+packs everything into `backups/<date-time>.zip` (git-ignored). Upload that zip to Google Drive. It only reads from
+Supabase, never changes it. Do it monthly and before big edits.
+
+To restore, unzip the backup and run a dry run first (shows what would change, writes nothing):
+
+```bash
+npm run restore:backup -- backups/2026-11-07_0025
+```
+
+Add `--apply` to actually restore (you'll be asked to type `RESTORE`). It adds back missing rows, resets changed rows
+to the backed-up version and re-uploads missing photos; it never deletes anything added after the backup. Take a fresh
+backup before restoring so you can undo it.
+
 ## 8. Using the admin portal
 
 Sign in at `/admin` (there is a *Forgot password?* link on the login page).
@@ -346,4 +368,6 @@ src/proxy.ts              /admin guard (Next.js 16 "proxy", formerly middleware)
 | `npm run seed -- --replace-photos` | Swap the seed-uploaded photos for the files now in `seed-images/` (admin uploads are never touched) |
 | `npm run make-admin -- email` | Grant admin access to an existing Supabase Auth user |
 | `npm run check:supabase` | Verify keys, tables, security rules, storage bucket, admin and seeded data |
+| `npm run backup` | Save all content + photos to `backups/<date-time>.zip` (keep it in Google Drive) |
+| `npm run restore:backup -- <folder> [--apply]` | Restore a backup (dry run unless `--apply`) |
 | `npm run db:bundle` | Rebuild `supabase/setup.sql` from the migration files |

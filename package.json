@@ -12,7 +12,9 @@
     "seed": "tsx scripts/seed.ts",
     "make-admin": "tsx scripts/make-admin.ts",
     "db:bundle": "tsx scripts/bundle-sql.ts",
-    "check:supabase": "tsx scripts/check-supabase.ts"
+    "check:supabase": "tsx scripts/check-supabase.ts",
+    "backup": "tsx scripts/backup.ts",
+    "restore:backup": "tsx scripts/restore-backup.ts"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
