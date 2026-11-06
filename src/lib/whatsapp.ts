@@ -24,10 +24,37 @@ export interface CartMessageDetails {
   name?: string;
 }
 
+export type MessageLanguage = "en" | "hinglish";
+
+export const MESSAGE_LANGUAGES: { value: MessageLanguage; label: string }[] = [
+  { value: "en", label: "English" },
+  { value: "hinglish", label: "Hinglish" },
+];
+
+const CART_COPY: Record<MessageLanguage, { intro: string; total: string; toConfirm: string; neededBy: string; name: string; outro: string }> = {
+  en: {
+    intro: `Hi ${BRAND_NAME}! I'd like to order:`,
+    total: "Estimated total",
+    toConfirm: " + items to confirm",
+    neededBy: "Needed by",
+    name: "Name",
+    outro: "Please confirm the price and availability. Thank you!",
+  },
+  hinglish: {
+    intro: `Namaste ${BRAND_NAME}! Mujhe ye order karna hai:`,
+    total: "Estimated total",
+    toConfirm: " + kuch items ka price confirm karna hai",
+    neededBy: "Kab chahiye",
+    name: "Naam",
+    outro: "Please price aur availability confirm kar dijiye. Dhanyavaad!",
+  },
+};
+
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 
-/** The whole cart as one WhatsApp message. */
-export function cartOrderMessage(lines: CartMessageLine[], details: CartMessageDetails): string {
+/** The whole cart as one WhatsApp message, in English or Hinglish. */
+export function cartOrderMessage(lines: CartMessageLine[], details: CartMessageDetails, language: MessageLanguage = "en"): string {
+  const copy = CART_COPY[language];
   const rows = lines.map((l, i) => {
     const item = l.variant ? `${l.name} (${l.variant})` : l.name;
     const price = typeof l.price === "number" ? ` — ${inr(l.price * l.qty)}` : "";
@@ -35,11 +62,11 @@ export function cartOrderMessage(lines: CartMessageLine[], details: CartMessageD
   });
   const known = lines.filter((l) => typeof l.price === "number");
   const total = known.reduce((sum, l) => sum + (l.price as number) * l.qty, 0);
-  const parts = [`Hi ${BRAND_NAME}! I'd like to order:`, "", ...rows, ""];
-  if (known.length) parts.push(`Estimated total: ${inr(total)}${known.length < lines.length ? " + items to confirm" : ""}`);
-  if (details.neededBy) parts.push(`Needed by: ${details.neededBy}`);
-  if (details.name?.trim()) parts.push(`Name: ${details.name.trim()}`);
-  parts.push("", "Please confirm the price and availability. Thank you!");
+  const parts = [copy.intro, "", ...rows, ""];
+  if (known.length) parts.push(`${copy.total}: ${inr(total)}${known.length < lines.length ? copy.toConfirm : ""}`);
+  if (details.neededBy) parts.push(`${copy.neededBy}: ${details.neededBy}`);
+  if (details.name?.trim()) parts.push(`${copy.name}: ${details.name.trim()}`);
+  parts.push("", copy.outro);
   return parts.join("\n");
 }
 

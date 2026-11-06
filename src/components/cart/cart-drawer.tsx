@@ -15,7 +15,15 @@ import {
 import { cart, cartCount, useCart } from "@/lib/cart/store";
 import { formatPrice, leadDaysLabel } from "@/lib/format";
 import { lockScroll } from "@/lib/scroll-lock";
-import { cartOrderMessage, whatsappLink } from "@/lib/whatsapp";
+import {
+  cartOrderMessage,
+  MESSAGE_LANGUAGES,
+  type MessageLanguage,
+  whatsappLink,
+} from "@/lib/whatsapp";
+
+const LANGUAGE_KEY = "crunchy-snackzzz-message-language";
+const MAX_MESSAGE = 2000;
 
 const loadMotionFeatures = () =>
   import("@/lib/motion-features").then((mod) => mod.default);
@@ -36,8 +44,9 @@ function prettyDate(iso: string) {
 
 /**
  * Slide-over cart. Visitors adjust pack sizes and quantities, say when they need
- * the order and give their name, then send the whole list as one
- * WhatsApp message. Also shows the "Added to cart" toast.
+ * the order and give their name, pick English or Hinglish, check (and edit, if
+ * they like) the message, then send the whole list as one WhatsApp message.
+ * Also shows the "Added to cart" toast.
  */
 export function CartDrawer({
   whatsappNumber,
@@ -51,6 +60,9 @@ export function CartDrawer({
   const [toast, setToast] = useState<string | null>(null);
   const [neededBy, setNeededBy] = useState("");
   const [name, setName] = useState("");
+  const [language, setLanguage] = useState<MessageLanguage>("en");
+  // null = follow the cart; a string = the visitor's own edited message.
+  const [customMessage, setCustomMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [minDate, setMinDate] = useState("");
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -71,6 +83,12 @@ export function CartDrawer({
       const d = new Date();
       d.setDate(d.getDate() + Math.max(0, orderLeadDays));
       setMinDate(isoDate(d));
+      try {
+        const saved = window.localStorage.getItem(LANGUAGE_KEY);
+        if (saved === "en" || saved === "hinglish") setLanguage(saved);
+      } catch {
+        // Storage blocked (private mode): stay on the current language.
+      }
       setOpen(true);
     };
     window.addEventListener("cart:open", onOpen);
@@ -85,6 +103,16 @@ export function CartDrawer({
       clearTimeout(toastTimer.current);
     };
   }, [orderLeadDays]);
+
+  const chooseLanguage = (value: MessageLanguage) => {
+    setLanguage(value);
+    setCustomMessage(null);
+    try {
+      window.localStorage.setItem(LANGUAGE_KEY, value);
+    } catch {
+      // Not remembered next time; that's fine.
+    }
+  };
 
   useEffect(() => {
     lockScroll(open);
@@ -101,6 +129,17 @@ export function CartDrawer({
   const count = cartCount(lines);
   const priced = lines.filter((l) => typeof l.price === "number");
   const total = priced.reduce((sum, l) => sum + (l.price as number) * l.qty, 0);
+  const generatedMessage = cartOrderMessage(
+    lines.map((l) => ({
+      name: l.name,
+      variant: l.variant,
+      qty: l.qty,
+      price: l.price,
+    })),
+    { neededBy: neededBy ? prettyDate(neededBy) : undefined, name },
+    language,
+  );
+  const message = customMessage ?? generatedMessage;
 
   const send = () => {
     if (!lines.length) return;
@@ -114,18 +153,13 @@ export function CartDrawer({
       );
       return;
     }
+    if (!message.trim()) {
+      setError("Your message is empty. Tap “Reset message” to fill it in again.");
+      return;
+    }
     setError(null);
-    const message = cartOrderMessage(
-      lines.map((l) => ({
-        name: l.name,
-        variant: l.variant,
-        qty: l.qty,
-        price: l.price,
-      })),
-      { neededBy: prettyDate(neededBy), name },
-    );
     window.open(
-      whatsappLink(whatsappNumber, message),
+      whatsappLink(whatsappNumber, message.trim()),
       "_blank",
       "noopener,noreferrer",
     );
@@ -358,6 +392,65 @@ export function CartDrawer({
                           autoComplete="name"
                           className={`${inputClass} min-h-12`}
                         />
+                      </div>
+                      <fieldset>
+                        <legend className="mb-1.5 text-sm font-bold">
+                          Message language
+                        </legend>
+                        <div className="grid grid-cols-2 gap-2">
+                          {MESSAGE_LANGUAGES.map((opt) => (
+                            <label
+                              key={opt.value}
+                              className={`flex min-h-11 cursor-pointer items-center justify-center rounded-full border-2 font-display text-lg tracking-wide uppercase transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-mustard ${
+                                language === opt.value
+                                  ? "border-ink bg-ink text-cream"
+                                  : "border-ink/10 bg-cream"
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name={`${id}-language`}
+                                value={opt.value}
+                                checked={language === opt.value}
+                                onChange={() => chooseLanguage(opt.value)}
+                                className="sr-only"
+                              />
+                              {opt.label}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                      <div>
+                        <div className="mb-1.5 flex items-baseline justify-between gap-3">
+                          <label
+                            htmlFor={`${id}-message`}
+                            className="block text-sm font-bold"
+                          >
+                            Your WhatsApp message
+                          </label>
+                          {customMessage !== null && (
+                            <button
+                              type="button"
+                              onClick={() => setCustomMessage(null)}
+                              className="text-sm font-semibold text-pink-ink underline underline-offset-4"
+                            >
+                              Reset message
+                            </button>
+                          )}
+                        </div>
+                        <textarea
+                          id={`${id}-message`}
+                          value={message}
+                          onChange={(e) => setCustomMessage(e.target.value)}
+                          rows={9}
+                          maxLength={MAX_MESSAGE}
+                          className={`${inputClass} text-sm leading-relaxed`}
+                        />
+                        <p className="mt-1 text-xs text-muted">
+                          {customMessage === null
+                            ? "This is exactly what we'll receive. You can edit it before sending."
+                            : "You've edited the message, so cart changes won't update it. Tap “Reset message” to start again."}
+                        </p>
                       </div>
                     </div>
                   </>
